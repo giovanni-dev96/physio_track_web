@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+.git
+*.log
+# Keep all env files out of the image — secrets are injected at runtime via
+# docker-compose `environment:`. Baking .env in causes a second, conflicting
+# NEXTAUTH_SECRET source and "JWT decryption failed" errors.
+.env
+.env.local
+.env.*
