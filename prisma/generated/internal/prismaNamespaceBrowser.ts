@@ -51,10 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Manager: 'Manager',
-  Employee: 'Employee',
+  User: 'User',
   Device: 'Device',
-  DeviceAssignment: 'DeviceAssignment',
   HealthReading: 'HealthReading'
 } as const
 
@@ -74,7 +72,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const ManagerScalarFieldEnum = {
+export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
@@ -83,18 +81,7 @@ export const ManagerScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type ManagerScalarFieldEnum = (typeof ManagerScalarFieldEnum)[keyof typeof ManagerScalarFieldEnum]
-
-
-export const EmployeeScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  managerId: 'managerId'
-} as const
-
-export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
 export const DeviceScalarFieldEnum = {
@@ -107,17 +94,6 @@ export const DeviceScalarFieldEnum = {
 } as const
 
 export type DeviceScalarFieldEnum = (typeof DeviceScalarFieldEnum)[keyof typeof DeviceScalarFieldEnum]
-
-
-export const DeviceAssignmentScalarFieldEnum = {
-  id: 'id',
-  assignedAt: 'assignedAt',
-  unassignedAt: 'unassignedAt',
-  deviceId: 'deviceId',
-  employeeId: 'employeeId'
-} as const
-
-export type DeviceAssignmentScalarFieldEnum = (typeof DeviceAssignmentScalarFieldEnum)[keyof typeof DeviceAssignmentScalarFieldEnum]
 
 
 export const HealthReadingScalarFieldEnum = {

@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Managers
- * const managers = await prisma.manager.findMany()
+ * // Fetch zero or more Users
+ * const users = await prisma.user.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,25 +42,15 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
- * Model Manager
+ * Model User
  * 
  */
-export type Manager = Prisma.ManagerModel
-/**
- * Model Employee
- * 
- */
-export type Employee = Prisma.EmployeeModel
+export type User = Prisma.UserModel
 /**
  * Model Device
  * 
  */
 export type Device = Prisma.DeviceModel
-/**
- * Model DeviceAssignment
- * 
- */
-export type DeviceAssignment = Prisma.DeviceAssignmentModel
 /**
  * Model HealthReading
  * 

@@ -18,25 +18,15 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
- * Model Manager
+ * Model User
  * 
  */
-export type Manager = Prisma.ManagerModel
-/**
- * Model Employee
- * 
- */
-export type Employee = Prisma.EmployeeModel
+export type User = Prisma.UserModel
 /**
  * Model Device
  * 
  */
 export type Device = Prisma.DeviceModel
-/**
- * Model DeviceAssignment
- * 
- */
-export type DeviceAssignment = Prisma.DeviceAssignmentModel
 /**
  * Model HealthReading
  * 

@@ -10,7 +10,7 @@ async function main() {
 
   const passwordHash = await bcrypt.hash('password123', 10);
 
-  const manager = await prisma.manager.upsert({
+  const user = await prisma.user.upsert({
     where: { email: 'admin@example.com' },
     update: { name: 'Admin', passwordHash },
     create: {
@@ -20,7 +20,7 @@ async function main() {
     },
   });
 
-  console.log(`Seeded manager: ${manager.email}`);
+  console.log(`Seeded manager: ${user.email}`);
   console.log('Seeding finished.');
 }
 

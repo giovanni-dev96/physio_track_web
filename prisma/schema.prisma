@@ -13,27 +13,13 @@ datasource db {
   provider = "postgresql"
 }
 
-model Manager {
+model User {
   id           String   @id @default(cuid())
   name         String
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
-
-  employees Employee[]
-}
-
-model Employee {
-  id        String   @id @default(cuid())
-  name      String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  managerId String
-  manager   Manager @relation(fields: [managerId], references: [id])
-
-  deviceAssignments DeviceAssignment[]
 }
 
 model Device {
@@ -44,24 +30,9 @@ model Device {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  assignments DeviceAssignment[]
   readings    HealthReading[]
 }
 
-model DeviceAssignment {
-  id           String    @id @default(cuid())
-  assignedAt   DateTime  @default(now())
-  unassignedAt DateTime?
-
-  deviceId String
-  device   Device @relation(fields: [deviceId], references: [id])
-
-  employeeId String
-  employee   Employee @relation(fields: [employeeId], references: [id])
-
-  @@index([deviceId, assignedAt])
-  @@index([employeeId])
-}
 
 model HealthReading {
   id                    String   @id @default(cuid())
