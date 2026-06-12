@@ -20,7 +20,19 @@ async function main() {
     },
   });
 
-  console.log(`Seeded manager: ${user.email}`);
+  console.log(`Seeded user: ${user.email}`);
+
+  const device = await prisma.device.upsert({
+    where: { serialNumber: 'DEV-0001' },
+    update: { model: 'PhysioBand X1', isActive: true },
+    create: {
+      serialNumber: 'DEV-0001',
+      model: 'PhysioBand X1',
+      isActive: true,
+    },
+  });
+
+  console.log(`Seeded device: ${device.serialNumber} (id: ${device.id})`);
   console.log('Seeding finished.');
 }
 

@@ -1,0 +1,41 @@
+Create a HealthReading
+=======================
+
+DEVICE_ID=cmq57wjnx0001bowqoxt6ucfy
+
+POST http://localhost:3000/api/health-readings
+
+The "deviceId" field is required and must reference an existing Device.
+All measurement fields are optional and default to null if omitted.
+
+Example:
+
+curl -X POST http://localhost:3000/api/health-readings \
+  -H "Content-Type: application/json" \
+  -d '{
+    "deviceId": "cmq57wjnx0001bowqoxt6ucfy",
+    "photoplethysmogram": 0.85,
+    "heartRate": 72,
+    "electrodermalActivity": 4.2,
+    "skinTemperature": 33.1
+  }'
+
+You can also pass an optional "recordedAt" (ISO 8601). If omitted, the
+server uses the current time:
+
+  "recordedAt": "2026-06-08T12:00:00.000Z"
+
+
+PowerShell (Windows) equivalent:
+
+  curl.exe -X POST http://localhost:3000/api/health-readings `
+    -H "Content-Type: application/json" `
+    -d '{\"deviceId\":\"REPLACE_WITH_DEVICE_ID\",\"heartRate\":72,\"skinTemperature\":33.1}'
+
+
+List all HealthReadings (most recent 100):
+
+  curl http://localhost:3000/api/health-readings
+
+
+

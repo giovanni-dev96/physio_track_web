@@ -25,7 +25,7 @@ export const authOptions: AuthOptions = {
 
         const { email, password } = parsed.data;
 
-        const manager = await prisma.manager.findUnique({ where: { email } });
+        const manager = await prisma.user.findUnique({ where: { email } });
         if (!manager) return null;
 
         const valid = await bcrypt.compare(password, manager.passwordHash);
