@@ -7,6 +7,7 @@ import { signOut } from "next-auth/react";
 const tabs = [
   { href: "/dashboard", label: "Readings" },
   { href: "/assignments", label: "Devices" },
+  { href: "/employees", label: "Employees" },
 ];
 
 export default function Navbar() {

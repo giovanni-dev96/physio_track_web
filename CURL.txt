@@ -82,6 +82,43 @@ curl -X POST http://localhost:3000/api/assignments \
 Returns: the new DeviceAssignment record (HTTP 201).
 
 
+Create an Employee:
+====================
+
+POST http://localhost:3000/api/employees  (requires login session cookie)
+
+The employee is linked to the signed-in manager and created unassigned.
+Only "name" is required.
+
+curl -X POST http://localhost:3000/api/employees \
+  -H "Content-Type: application/json" \
+  -H "Cookie: next-auth.session-token=REPLACE_WITH_SESSION_TOKEN" \
+  -d '{
+    "name": "Erica Santos"
+  }'
+
+Returns: the new Employee record (HTTP 201).
+
+
+Create a Device:
+================
+
+POST http://localhost:3000/api/devices  (requires login session cookie)
+
+The device is created active and unassigned. Both "serialNumber" and
+"model" are required; "serialNumber" must be unique (duplicate returns 409).
+
+curl -X POST http://localhost:3000/api/devices \
+  -H "Content-Type: application/json" \
+  -H "Cookie: next-auth.session-token=REPLACE_WITH_SESSION_TOKEN" \
+  -d '{
+    "serialNumber": "DEV-0006",
+    "model": "PhysioBand X1"
+  }'
+
+Returns: the new Device record (HTTP 201).
+
+
 PowerShell (Windows) equivalents:
 ===================================
 
@@ -97,3 +134,17 @@ Assignment:
     -H "Content-Type: application/json" `
     -H "Cookie: next-auth.session-token=REPLACE_WITH_SESSION_TOKEN" `
     -d '{\"deviceId\":\"REPLACE_WITH_DEVICE_ID\",\"employeeId\":\"REPLACE_WITH_EMPLOYEE_ID\"}'
+
+Employee:
+
+  curl.exe -X POST http://localhost:3000/api/employees `
+    -H "Content-Type: application/json" `
+    -H "Cookie: next-auth.session-token=REPLACE_WITH_SESSION_TOKEN" `
+    -d '{\"name\":\"Erica Santos\"}'
+
+Device:
+
+  curl.exe -X POST http://localhost:3000/api/devices `
+    -H "Content-Type: application/json" `
+    -H "Cookie: next-auth.session-token=REPLACE_WITH_SESSION_TOKEN" `
+    -d '{\"serialNumber\":\"DEV-0006\",\"model\":\"PhysioBand X1\"}'

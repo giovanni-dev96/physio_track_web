@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import Navbar from "@/components/Navbar";
 import AssignmentsClient from "./AssignmentsClient";
+import NewDeviceForm from "./NewDeviceForm";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +58,7 @@ export default async function AssignmentsPage() {
         <h1 className="mb-4 text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
           Device Assignments
         </h1>
+        <NewDeviceForm />
         <AssignmentsClient devices={deviceData} employees={employeeData} />
       </main>
     </div>
