@@ -72,6 +72,9 @@ CREATE INDEX "DeviceAssignment_employeeId_idx" ON "DeviceAssignment"("employeeId
 -- CreateIndex
 CREATE INDEX "HealthReading_deviceId_recordedAt_idx" ON "HealthReading"("deviceId", "recordedAt");
 
+-- CreateIndex
+CREATE INDEX "HealthReading_recordedAt_idx" ON "HealthReading"("recordedAt");
+
 -- AddForeignKey
 ALTER TABLE "Employee" ADD CONSTRAINT "Employee_managerId_fkey" FOREIGN KEY ("managerId") REFERENCES "Manager"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 

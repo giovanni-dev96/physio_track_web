@@ -13,13 +13,27 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
+model Manager {
   id           String   @id @default(cuid())
   name         String
   email        String   @unique
   passwordHash String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  employees Employee[]
+}
+
+model Employee {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  managerId String
+  manager   Manager @relation(fields: [managerId], references: [id])
+
+  deviceAssignments DeviceAssignment[]
 }
 
 model Device {
@@ -30,9 +44,29 @@ model Device {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  assignments DeviceAssignment[]
   readings    HealthReading[]
 }
 
+model DeviceAssignment {
+  id           String    @id @default(cuid())
+  assignedAt   DateTime  @default(now())
+  unassignedAt DateTime?
+
+  deviceId String
+  device   Device @relation(fields: [deviceId], references: [id])
+
+  employeeId String
+  employee   Employee @relation(fields: [employeeId], references: [id])
+
+  @@index([deviceId, assignedAt])
+  @@index([employeeId])
+
+  // A partial unique index enforces at most one active assignment
+  // (unassignedAt IS NULL) per device. Prisma can't express filtered indexes,
+  // so it lives in the raw-SQL migration
+  // 20260612120000_device_assignment_one_active_per_device.
+}
 
 model HealthReading {
   id                    String   @id @default(cuid())
@@ -48,4 +82,5 @@ model HealthReading {
   device   Device @relation(fields: [deviceId], references: [id])
 
   @@index([deviceId, recordedAt])
+  @@index([recordedAt])
 }

@@ -190,6 +190,7 @@ export type DeviceWhereInput = {
   isActive?: Prisma.BoolFilter<"Device"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Device"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  assignments?: Prisma.DeviceAssignmentListRelationFilter
   readings?: Prisma.HealthReadingListRelationFilter
 }
 
@@ -200,6 +201,7 @@ export type DeviceOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignments?: Prisma.DeviceAssignmentOrderByRelationAggregateInput
   readings?: Prisma.HealthReadingOrderByRelationAggregateInput
 }
 
@@ -213,6 +215,7 @@ export type DeviceWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Device"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Device"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  assignments?: Prisma.DeviceAssignmentListRelationFilter
   readings?: Prisma.HealthReadingListRelationFilter
 }, "id" | "serialNumber">
 
@@ -247,6 +250,7 @@ export type DeviceCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.DeviceAssignmentCreateNestedManyWithoutDeviceInput
   readings?: Prisma.HealthReadingCreateNestedManyWithoutDeviceInput
 }
 
@@ -257,6 +261,7 @@ export type DeviceUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.DeviceAssignmentUncheckedCreateNestedManyWithoutDeviceInput
   readings?: Prisma.HealthReadingUncheckedCreateNestedManyWithoutDeviceInput
 }
 
@@ -267,6 +272,7 @@ export type DeviceUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.DeviceAssignmentUpdateManyWithoutDeviceNestedInput
   readings?: Prisma.HealthReadingUpdateManyWithoutDeviceNestedInput
 }
 
@@ -277,6 +283,7 @@ export type DeviceUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.DeviceAssignmentUncheckedUpdateManyWithoutDeviceNestedInput
   readings?: Prisma.HealthReadingUncheckedUpdateManyWithoutDeviceNestedInput
 }
 
@@ -343,6 +350,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type DeviceCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutAssignmentsInput, Prisma.DeviceUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.DeviceWhereUniqueInput
+}
+
+export type DeviceUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutAssignmentsInput, Prisma.DeviceUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.DeviceUpsertWithoutAssignmentsInput
+  connect?: Prisma.DeviceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DeviceUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.DeviceUpdateWithoutAssignmentsInput>, Prisma.DeviceUncheckedUpdateWithoutAssignmentsInput>
+}
+
 export type DeviceCreateNestedOneWithoutReadingsInput = {
   create?: Prisma.XOR<Prisma.DeviceCreateWithoutReadingsInput, Prisma.DeviceUncheckedCreateWithoutReadingsInput>
   connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutReadingsInput
@@ -357,6 +378,62 @@ export type DeviceUpdateOneRequiredWithoutReadingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DeviceUpdateToOneWithWhereWithoutReadingsInput, Prisma.DeviceUpdateWithoutReadingsInput>, Prisma.DeviceUncheckedUpdateWithoutReadingsInput>
 }
 
+export type DeviceCreateWithoutAssignmentsInput = {
+  id?: string
+  serialNumber: string
+  model: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  readings?: Prisma.HealthReadingCreateNestedManyWithoutDeviceInput
+}
+
+export type DeviceUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  serialNumber: string
+  model: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  readings?: Prisma.HealthReadingUncheckedCreateNestedManyWithoutDeviceInput
+}
+
+export type DeviceCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.DeviceWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeviceCreateWithoutAssignmentsInput, Prisma.DeviceUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type DeviceUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.DeviceUpdateWithoutAssignmentsInput, Prisma.DeviceUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.DeviceCreateWithoutAssignmentsInput, Prisma.DeviceUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.DeviceWhereInput
+}
+
+export type DeviceUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.DeviceWhereInput
+  data: Prisma.XOR<Prisma.DeviceUpdateWithoutAssignmentsInput, Prisma.DeviceUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type DeviceUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  readings?: Prisma.HealthReadingUpdateManyWithoutDeviceNestedInput
+}
+
+export type DeviceUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  model?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  readings?: Prisma.HealthReadingUncheckedUpdateManyWithoutDeviceNestedInput
+}
+
 export type DeviceCreateWithoutReadingsInput = {
   id?: string
   serialNumber: string
@@ -364,6 +441,7 @@ export type DeviceCreateWithoutReadingsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.DeviceAssignmentCreateNestedManyWithoutDeviceInput
 }
 
 export type DeviceUncheckedCreateWithoutReadingsInput = {
@@ -373,6 +451,7 @@ export type DeviceUncheckedCreateWithoutReadingsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignments?: Prisma.DeviceAssignmentUncheckedCreateNestedManyWithoutDeviceInput
 }
 
 export type DeviceCreateOrConnectWithoutReadingsInput = {
@@ -398,6 +477,7 @@ export type DeviceUpdateWithoutReadingsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.DeviceAssignmentUpdateManyWithoutDeviceNestedInput
 }
 
 export type DeviceUncheckedUpdateWithoutReadingsInput = {
@@ -407,6 +487,7 @@ export type DeviceUncheckedUpdateWithoutReadingsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignments?: Prisma.DeviceAssignmentUncheckedUpdateManyWithoutDeviceNestedInput
 }
 
 
@@ -415,10 +496,12 @@ export type DeviceUncheckedUpdateWithoutReadingsInput = {
  */
 
 export type DeviceCountOutputType = {
+  assignments: number
   readings: number
 }
 
 export type DeviceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | DeviceCountOutputTypeCountAssignmentsArgs
   readings?: boolean | DeviceCountOutputTypeCountReadingsArgs
 }
 
@@ -430,6 +513,13 @@ export type DeviceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
    * Select specific fields to fetch from the DeviceCountOutputType
    */
   select?: Prisma.DeviceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * DeviceCountOutputType without action
+ */
+export type DeviceCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DeviceAssignmentWhereInput
 }
 
 /**
@@ -447,6 +537,7 @@ export type DeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  assignments?: boolean | Prisma.Device$assignmentsArgs<ExtArgs>
   readings?: boolean | Prisma.Device$readingsArgs<ExtArgs>
   _count?: boolean | Prisma.DeviceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["device"]>
@@ -480,6 +571,7 @@ export type DeviceSelectScalar = {
 
 export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serialNumber" | "model" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
 export type DeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignments?: boolean | Prisma.Device$assignmentsArgs<ExtArgs>
   readings?: boolean | Prisma.Device$readingsArgs<ExtArgs>
   _count?: boolean | Prisma.DeviceCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -489,6 +581,7 @@ export type DeviceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type $DevicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Device"
   objects: {
+    assignments: Prisma.$DeviceAssignmentPayload<ExtArgs>[]
     readings: Prisma.$HealthReadingPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -892,6 +985,7 @@ readonly fields: DeviceFieldRefs;
  */
 export interface Prisma__DeviceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  assignments<T extends Prisma.Device$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Device$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeviceAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   readings<T extends Prisma.Device$readingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Device$readingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HealthReadingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1318,6 +1412,30 @@ export type DeviceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Devices to delete.
    */
   limit?: number
+}
+
+/**
+ * Device.assignments
+ */
+export type Device$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeviceAssignment
+   */
+  select?: Prisma.DeviceAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeviceAssignment
+   */
+  omit?: Prisma.DeviceAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeviceAssignmentInclude<ExtArgs> | null
+  where?: Prisma.DeviceAssignmentWhereInput
+  orderBy?: Prisma.DeviceAssignmentOrderByWithRelationInput | Prisma.DeviceAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.DeviceAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DeviceAssignmentScalarFieldEnum | Prisma.DeviceAssignmentScalarFieldEnum[]
 }
 
 /**
