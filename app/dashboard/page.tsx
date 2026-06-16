@@ -10,6 +10,22 @@ function formatValue(value: number | null) {
   return value === null ? "—" : value.toString();
 }
 
+type Assignment = {
+  assignedAt: Date;
+  unassignedAt: Date | null;
+  employee: { name: string };
+};
+
+function employeeAtTime(assignments: Assignment[], recordedAt: Date): string {
+  // Walk assignments in chronological order; find the one that was open
+  // when the reading was recorded (assignedAt <= recordedAt, and either
+  // still open or closed after the reading).
+  const match = assignments
+    .filter((a) => a.assignedAt <= recordedAt)
+    .findLast((a) => a.unassignedAt === null || a.unassignedAt > recordedAt);
+  return match?.employee.name ?? "—";
+}
+
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
 
@@ -20,6 +36,17 @@ export default async function DashboardPage() {
   const readings = await prisma.healthReading.findMany({
     orderBy: { recordedAt: "desc" },
     take: 100,
+    include: {
+      device: {
+        select: {
+          serialNumber: true,
+          assignments: {
+            orderBy: { assignedAt: "asc" },
+            include: { employee: { select: { name: true } } },
+          },
+        },
+      },
+    },
   });
 
   return (
@@ -41,6 +68,7 @@ export default async function DashboardPage() {
                 <tr>
                   <th className="px-4 py-3 font-medium">Recorded At</th>
                   <th className="px-4 py-3 font-medium">Device</th>
+                  <th className="px-4 py-3 font-medium">Employee</th>
                   <th className="px-4 py-3 font-medium">PPG</th>
                   <th className="px-4 py-3 font-medium">Heart Rate</th>
                   <th className="px-4 py-3 font-medium">EDA</th>
@@ -56,8 +84,11 @@ export default async function DashboardPage() {
                     <td className="px-4 py-3 text-zinc-700 dark:text-zinc-300">
                       {reading.recordedAt.toLocaleString()}
                     </td>
+                    <td className="px-4 py-3 font-mono text-zinc-700 dark:text-zinc-300">
+                      {reading.device.serialNumber}
+                    </td>
                     <td className="px-4 py-3 text-zinc-700 dark:text-zinc-300">
-                      {reading.deviceId}
+                      {employeeAtTime(reading.device.assignments, reading.recordedAt)}
                     </td>
                     <td className="px-4 py-3 text-zinc-700 dark:text-zinc-300">
                       {formatValue(reading.photoplethysmogram)}
