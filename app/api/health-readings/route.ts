@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   }
 
   const {
-    deviceId,
+    serialNumber,
     photoplethysmogram,
     heartRate,
     electrodermalActivity,
@@ -19,24 +19,24 @@ export async function POST(request: Request) {
     recordedAt,
   } = (body ?? {}) as Record<string, unknown>;
 
-  if (typeof deviceId !== "string" || deviceId.length === 0) {
+  if (typeof serialNumber !== "string" || serialNumber.length === 0) {
     return NextResponse.json(
-      { error: "deviceId is required." },
+      { error: "serialNumber is required." },
       { status: 400 },
     );
   }
 
-  const device = await prisma.device.findUnique({ where: { id: deviceId } });
+  const device = await prisma.device.findUnique({ where: { serialNumber } });
   if (!device) {
     return NextResponse.json(
-      { error: `Device "${deviceId}" not found.` },
+      { error: `Device "${serialNumber}" not found.` },
       { status: 404 },
     );
   }
 
   const reading = await prisma.healthReading.create({
     data: {
-      deviceId,
+      deviceId: device.id,
       photoplethysmogram: toFloatOrNull(photoplethysmogram),
       heartRate: toFloatOrNull(heartRate),
       electrodermalActivity: toFloatOrNull(electrodermalActivity),

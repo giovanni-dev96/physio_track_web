@@ -13,11 +13,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { deviceId, readings } = (body ?? {}) as Record<string, unknown>;
+  const { serialNumber, readings } = (body ?? {}) as Record<string, unknown>;
 
-  if (typeof deviceId !== "string" || deviceId.length === 0) {
+  if (typeof serialNumber !== "string" || serialNumber.length === 0) {
     return NextResponse.json(
-      { error: "deviceId is required." },
+      { error: "serialNumber is required." },
       { status: 400 },
     );
   }
@@ -43,10 +43,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const device = await prisma.device.findUnique({ where: { id: deviceId } });
+  const device = await prisma.device.findUnique({ where: { serialNumber } });
   if (!device) {
     return NextResponse.json(
-      { error: `Device "${deviceId}" not found.` },
+      { error: `Device "${serialNumber}" not found.` },
       { status: 404 },
     );
   }
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     } = (reading ?? {}) as Record<string, unknown>;
 
     return {
-      deviceId,
+      deviceId: device.id,
       photoplethysmogram: toFloatOrNull(photoplethysmogram),
       heartRate: toFloatOrNull(heartRate),
       electrodermalActivity: toFloatOrNull(electrodermalActivity),
