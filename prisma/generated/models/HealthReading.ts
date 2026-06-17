@@ -31,6 +31,9 @@ export type HealthReadingAvgAggregateOutputType = {
   heartRate: number | null
   electrodermalActivity: number | null
   skinTemperature: number | null
+  stress: number | null
+  fatigue: number | null
+  dehydration: number | null
 }
 
 export type HealthReadingSumAggregateOutputType = {
@@ -38,6 +41,9 @@ export type HealthReadingSumAggregateOutputType = {
   heartRate: number | null
   electrodermalActivity: number | null
   skinTemperature: number | null
+  stress: number | null
+  fatigue: number | null
+  dehydration: number | null
 }
 
 export type HealthReadingMinAggregateOutputType = {
@@ -46,6 +52,9 @@ export type HealthReadingMinAggregateOutputType = {
   heartRate: number | null
   electrodermalActivity: number | null
   skinTemperature: number | null
+  stress: number | null
+  fatigue: number | null
+  dehydration: number | null
   recordedAt: Date | null
   deviceId: string | null
 }
@@ -56,6 +65,9 @@ export type HealthReadingMaxAggregateOutputType = {
   heartRate: number | null
   electrodermalActivity: number | null
   skinTemperature: number | null
+  stress: number | null
+  fatigue: number | null
+  dehydration: number | null
   recordedAt: Date | null
   deviceId: string | null
 }
@@ -66,6 +78,9 @@ export type HealthReadingCountAggregateOutputType = {
   heartRate: number
   electrodermalActivity: number
   skinTemperature: number
+  stress: number
+  fatigue: number
+  dehydration: number
   recordedAt: number
   deviceId: number
   _all: number
@@ -77,6 +92,9 @@ export type HealthReadingAvgAggregateInputType = {
   heartRate?: true
   electrodermalActivity?: true
   skinTemperature?: true
+  stress?: true
+  fatigue?: true
+  dehydration?: true
 }
 
 export type HealthReadingSumAggregateInputType = {
@@ -84,6 +102,9 @@ export type HealthReadingSumAggregateInputType = {
   heartRate?: true
   electrodermalActivity?: true
   skinTemperature?: true
+  stress?: true
+  fatigue?: true
+  dehydration?: true
 }
 
 export type HealthReadingMinAggregateInputType = {
@@ -92,6 +113,9 @@ export type HealthReadingMinAggregateInputType = {
   heartRate?: true
   electrodermalActivity?: true
   skinTemperature?: true
+  stress?: true
+  fatigue?: true
+  dehydration?: true
   recordedAt?: true
   deviceId?: true
 }
@@ -102,6 +126,9 @@ export type HealthReadingMaxAggregateInputType = {
   heartRate?: true
   electrodermalActivity?: true
   skinTemperature?: true
+  stress?: true
+  fatigue?: true
+  dehydration?: true
   recordedAt?: true
   deviceId?: true
 }
@@ -112,6 +139,9 @@ export type HealthReadingCountAggregateInputType = {
   heartRate?: true
   electrodermalActivity?: true
   skinTemperature?: true
+  stress?: true
+  fatigue?: true
+  dehydration?: true
   recordedAt?: true
   deviceId?: true
   _all?: true
@@ -209,6 +239,9 @@ export type HealthReadingGroupByOutputType = {
   heartRate: number | null
   electrodermalActivity: number | null
   skinTemperature: number | null
+  stress: number | null
+  fatigue: number | null
+  dehydration: number | null
   recordedAt: Date
   deviceId: string
   _count: HealthReadingCountAggregateOutputType | null
@@ -242,6 +275,9 @@ export type HealthReadingWhereInput = {
   heartRate?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   electrodermalActivity?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   skinTemperature?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  stress?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  fatigue?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  dehydration?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   recordedAt?: Prisma.DateTimeFilter<"HealthReading"> | Date | string
   deviceId?: Prisma.StringFilter<"HealthReading"> | string
   device?: Prisma.XOR<Prisma.DeviceScalarRelationFilter, Prisma.DeviceWhereInput>
@@ -253,6 +289,9 @@ export type HealthReadingOrderByWithRelationInput = {
   heartRate?: Prisma.SortOrderInput | Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrderInput | Prisma.SortOrder
   skinTemperature?: Prisma.SortOrderInput | Prisma.SortOrder
+  stress?: Prisma.SortOrderInput | Prisma.SortOrder
+  fatigue?: Prisma.SortOrderInput | Prisma.SortOrder
+  dehydration?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   deviceId?: Prisma.SortOrder
   device?: Prisma.DeviceOrderByWithRelationInput
@@ -267,6 +306,9 @@ export type HealthReadingWhereUniqueInput = Prisma.AtLeast<{
   heartRate?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   electrodermalActivity?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   skinTemperature?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  stress?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  fatigue?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  dehydration?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   recordedAt?: Prisma.DateTimeFilter<"HealthReading"> | Date | string
   deviceId?: Prisma.StringFilter<"HealthReading"> | string
   device?: Prisma.XOR<Prisma.DeviceScalarRelationFilter, Prisma.DeviceWhereInput>
@@ -278,6 +320,9 @@ export type HealthReadingOrderByWithAggregationInput = {
   heartRate?: Prisma.SortOrderInput | Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrderInput | Prisma.SortOrder
   skinTemperature?: Prisma.SortOrderInput | Prisma.SortOrder
+  stress?: Prisma.SortOrderInput | Prisma.SortOrder
+  fatigue?: Prisma.SortOrderInput | Prisma.SortOrder
+  dehydration?: Prisma.SortOrderInput | Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   deviceId?: Prisma.SortOrder
   _count?: Prisma.HealthReadingCountOrderByAggregateInput
@@ -296,6 +341,9 @@ export type HealthReadingScalarWhereWithAggregatesInput = {
   heartRate?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
   electrodermalActivity?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
   skinTemperature?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
+  stress?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
+  fatigue?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
+  dehydration?: Prisma.FloatNullableWithAggregatesFilter<"HealthReading"> | number | null
   recordedAt?: Prisma.DateTimeWithAggregatesFilter<"HealthReading"> | Date | string
   deviceId?: Prisma.StringWithAggregatesFilter<"HealthReading"> | string
 }
@@ -306,6 +354,9 @@ export type HealthReadingCreateInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
   device: Prisma.DeviceCreateNestedOneWithoutReadingsInput
 }
@@ -316,6 +367,9 @@ export type HealthReadingUncheckedCreateInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
   deviceId: string
 }
@@ -326,6 +380,9 @@ export type HealthReadingUpdateInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   device?: Prisma.DeviceUpdateOneRequiredWithoutReadingsNestedInput
 }
@@ -336,6 +393,9 @@ export type HealthReadingUncheckedUpdateInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deviceId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -346,6 +406,9 @@ export type HealthReadingCreateManyInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
   deviceId: string
 }
@@ -356,6 +419,9 @@ export type HealthReadingUpdateManyMutationInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -365,6 +431,9 @@ export type HealthReadingUncheckedUpdateManyInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deviceId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -385,6 +454,9 @@ export type HealthReadingCountOrderByAggregateInput = {
   heartRate?: Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrder
   skinTemperature?: Prisma.SortOrder
+  stress?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  dehydration?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   deviceId?: Prisma.SortOrder
 }
@@ -394,6 +466,9 @@ export type HealthReadingAvgOrderByAggregateInput = {
   heartRate?: Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrder
   skinTemperature?: Prisma.SortOrder
+  stress?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  dehydration?: Prisma.SortOrder
 }
 
 export type HealthReadingMaxOrderByAggregateInput = {
@@ -402,6 +477,9 @@ export type HealthReadingMaxOrderByAggregateInput = {
   heartRate?: Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrder
   skinTemperature?: Prisma.SortOrder
+  stress?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  dehydration?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   deviceId?: Prisma.SortOrder
 }
@@ -412,6 +490,9 @@ export type HealthReadingMinOrderByAggregateInput = {
   heartRate?: Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrder
   skinTemperature?: Prisma.SortOrder
+  stress?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  dehydration?: Prisma.SortOrder
   recordedAt?: Prisma.SortOrder
   deviceId?: Prisma.SortOrder
 }
@@ -421,6 +502,9 @@ export type HealthReadingSumOrderByAggregateInput = {
   heartRate?: Prisma.SortOrder
   electrodermalActivity?: Prisma.SortOrder
   skinTemperature?: Prisma.SortOrder
+  stress?: Prisma.SortOrder
+  fatigue?: Prisma.SortOrder
+  dehydration?: Prisma.SortOrder
 }
 
 export type HealthReadingCreateNestedManyWithoutDeviceInput = {
@@ -479,6 +563,9 @@ export type HealthReadingCreateWithoutDeviceInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
 }
 
@@ -488,6 +575,9 @@ export type HealthReadingUncheckedCreateWithoutDeviceInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
 }
 
@@ -526,6 +616,9 @@ export type HealthReadingScalarWhereInput = {
   heartRate?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   electrodermalActivity?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   skinTemperature?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  stress?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  fatigue?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
+  dehydration?: Prisma.FloatNullableFilter<"HealthReading"> | number | null
   recordedAt?: Prisma.DateTimeFilter<"HealthReading"> | Date | string
   deviceId?: Prisma.StringFilter<"HealthReading"> | string
 }
@@ -536,6 +629,9 @@ export type HealthReadingCreateManyDeviceInput = {
   heartRate?: number | null
   electrodermalActivity?: number | null
   skinTemperature?: number | null
+  stress?: number | null
+  fatigue?: number | null
+  dehydration?: number | null
   recordedAt?: Date | string
 }
 
@@ -545,6 +641,9 @@ export type HealthReadingUpdateWithoutDeviceInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -554,6 +653,9 @@ export type HealthReadingUncheckedUpdateWithoutDeviceInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -563,6 +665,9 @@ export type HealthReadingUncheckedUpdateManyWithoutDeviceInput = {
   heartRate?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   electrodermalActivity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   skinTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  stress?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  fatigue?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  dehydration?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   recordedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -574,6 +679,9 @@ export type HealthReadingSelect<ExtArgs extends runtime.Types.Extensions.Interna
   heartRate?: boolean
   electrodermalActivity?: boolean
   skinTemperature?: boolean
+  stress?: boolean
+  fatigue?: boolean
+  dehydration?: boolean
   recordedAt?: boolean
   deviceId?: boolean
   device?: boolean | Prisma.DeviceDefaultArgs<ExtArgs>
@@ -585,6 +693,9 @@ export type HealthReadingSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   heartRate?: boolean
   electrodermalActivity?: boolean
   skinTemperature?: boolean
+  stress?: boolean
+  fatigue?: boolean
+  dehydration?: boolean
   recordedAt?: boolean
   deviceId?: boolean
   device?: boolean | Prisma.DeviceDefaultArgs<ExtArgs>
@@ -596,6 +707,9 @@ export type HealthReadingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   heartRate?: boolean
   electrodermalActivity?: boolean
   skinTemperature?: boolean
+  stress?: boolean
+  fatigue?: boolean
+  dehydration?: boolean
   recordedAt?: boolean
   deviceId?: boolean
   device?: boolean | Prisma.DeviceDefaultArgs<ExtArgs>
@@ -607,11 +721,14 @@ export type HealthReadingSelectScalar = {
   heartRate?: boolean
   electrodermalActivity?: boolean
   skinTemperature?: boolean
+  stress?: boolean
+  fatigue?: boolean
+  dehydration?: boolean
   recordedAt?: boolean
   deviceId?: boolean
 }
 
-export type HealthReadingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "photoplethysmogram" | "heartRate" | "electrodermalActivity" | "skinTemperature" | "recordedAt" | "deviceId", ExtArgs["result"]["healthReading"]>
+export type HealthReadingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "photoplethysmogram" | "heartRate" | "electrodermalActivity" | "skinTemperature" | "stress" | "fatigue" | "dehydration" | "recordedAt" | "deviceId", ExtArgs["result"]["healthReading"]>
 export type HealthReadingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   device?: boolean | Prisma.DeviceDefaultArgs<ExtArgs>
 }
@@ -633,6 +750,9 @@ export type $HealthReadingPayload<ExtArgs extends runtime.Types.Extensions.Inter
     heartRate: number | null
     electrodermalActivity: number | null
     skinTemperature: number | null
+    stress: number | null
+    fatigue: number | null
+    dehydration: number | null
     recordedAt: Date
     deviceId: string
   }, ExtArgs["result"]["healthReading"]>
@@ -1064,6 +1184,9 @@ export interface HealthReadingFieldRefs {
   readonly heartRate: Prisma.FieldRef<"HealthReading", 'Float'>
   readonly electrodermalActivity: Prisma.FieldRef<"HealthReading", 'Float'>
   readonly skinTemperature: Prisma.FieldRef<"HealthReading", 'Float'>
+  readonly stress: Prisma.FieldRef<"HealthReading", 'Float'>
+  readonly fatigue: Prisma.FieldRef<"HealthReading", 'Float'>
+  readonly dehydration: Prisma.FieldRef<"HealthReading", 'Float'>
   readonly recordedAt: Prisma.FieldRef<"HealthReading", 'DateTime'>
   readonly deviceId: Prisma.FieldRef<"HealthReading", 'String'>
 }

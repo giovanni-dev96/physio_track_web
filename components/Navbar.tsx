@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 
 const tabs = [
-  { href: "/dashboard", label: "Readings" },
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/readings", label: "Readings" },
   { href: "/assignments", label: "Devices" },
   { href: "/employees", label: "Employees" },
 ];

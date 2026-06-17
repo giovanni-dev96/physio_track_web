@@ -59,24 +59,28 @@ model DeviceAssignment {
   employeeId String
   employee   Employee @relation(fields: [employeeId], references: [id])
 
-  @@index([deviceId, assignedAt])
-  @@index([employeeId])
-
   // A partial unique index enforces at most one active assignment
   // (unassignedAt IS NULL) per device. Prisma can't express filtered indexes,
   // so it lives in the raw-SQL migration
   // 20260612120000_device_assignment_one_active_per_device.
+
+  @@index([deviceId, assignedAt])
+  @@index([employeeId])
 }
 
 model HealthReading {
-  id                    String   @id @default(cuid())
+  id String @id @default(cuid())
 
   photoplethysmogram    Float?
   heartRate             Float?
   electrodermalActivity Float?
   skinTemperature       Float?
-  
-  recordedAt            DateTime @default(now())
+
+  stress      Float?
+  fatigue     Float?
+  dehydration Float?
+
+  recordedAt DateTime @default(now())
 
   deviceId String
   device   Device @relation(fields: [deviceId], references: [id])

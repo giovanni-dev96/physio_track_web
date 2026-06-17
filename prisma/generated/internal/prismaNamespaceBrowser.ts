@@ -126,6 +126,9 @@ export const HealthReadingScalarFieldEnum = {
   heartRate: 'heartRate',
   electrodermalActivity: 'electrodermalActivity',
   skinTemperature: 'skinTemperature',
+  stress: 'stress',
+  fatigue: 'fatigue',
+  dehydration: 'dehydration',
   recordedAt: 'recordedAt',
   deviceId: 'deviceId'
 } as const

@@ -16,6 +16,9 @@ export async function POST(request: Request) {
     heartRate,
     electrodermalActivity,
     skinTemperature,
+    stress,
+    fatigue,
+    dehydration,
     recordedAt,
   } = (body ?? {}) as Record<string, unknown>;
 
@@ -41,6 +44,9 @@ export async function POST(request: Request) {
       heartRate: toFloatOrNull(heartRate),
       electrodermalActivity: toFloatOrNull(electrodermalActivity),
       skinTemperature: toFloatOrNull(skinTemperature),
+      stress: toFloatOrNull(stress),
+      fatigue: toFloatOrNull(fatigue),
+      dehydration: toFloatOrNull(dehydration),
       ...(typeof recordedAt === "string"
         ? { recordedAt: new Date(recordedAt) }
         : {}),
